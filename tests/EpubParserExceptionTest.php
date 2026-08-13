@@ -13,29 +13,21 @@ use lywzx\epub\EpubParser;
 
 class EpubParserExceptionTest extends TestCase
 {
-
-    /**
-     * @expectedException \Exception
-     * @expectedExceptionMessage Failed opening ebook:
-     */
     public function testFileNotExistsException() {
-        $epub = new EpubParser('./a.epub');
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage('Failed opening ebook:');
+        $epub = new EpubParser(__DIR__ . '/a.epub');
     }
 
-    /**
-     * @expectedException \Exception
-     * @expectedExceptionMessage Error: can't get stream to epub file
-     */
     public function testFileNotValidatedEpubFileException() {
-        $epub = new EpubParser('./not_validated.epub');
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage("Error: can't get stream to epub file");
+        $epub = new EpubParser(__DIR__ . '/not_validated.epub');
     }
 
-
-    /**
-     * @expectedException \Exception
-     * @expectedExceptionMessage The epub file is not validated
-     */
     public function testFileNotValidatedEpubFileMimeTypeException() {
-        $epub = new EpubParser('./not_validated_mimetype.epub');
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage('The epub file is not validated');
+        $epub = new EpubParser(__DIR__ . '/not_validated_mimetype.epub');
     }
 }
