@@ -41,7 +41,7 @@
         "phpdoc": "php phpdoc.php"
     },
     "require-dev": {
-        "squizlabs/php_codesniffer": "3.*",
-        "phpunit/phpunit": "6.2"
+        "squizlabs/php_codesniffer": "^3.5",
+        "phpunit/phpunit": "^6.5 || ^7.5 || ^8.5 || ^9.5"
     }
 }
